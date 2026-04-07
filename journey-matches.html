@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransitMate — Journey Matches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+  <main class="tm-app-shell bg-slate-50">
+    <div class="tm-content px-5 pt-6">
+      <header class="flex items-start gap-3 mb-5">
+        <a href="journey-new.html" class="tm-icon-btn text-slate-700">←</a>
+        <div class="flex-1">
+          <p class="text-sm font-medium text-teal-600">Match results</p>
+          <h1 id="match-route-title" class="text-2xl font-bold text-slate-900">Finding companions...</h1>
+          <p id="match-route-subtitle" class="mt-1 text-sm leading-6 text-slate-500"></p>
+        </div>
+      </header>
+
+      <div id="filter-pills" class="flex flex-wrap gap-2 mb-4"></div>
+      <div id="journey-matches-list" class="grid gap-4"></div>
+      <div id="journey-matches-empty" class="tm-card p-6 text-center tm-hidden">
+        <div class="tm-empty-illustration"></div>
+        <h3 class="font-semibold text-slate-900">No matches found on this route yet.</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-500">Check back closer to your travel date. TransitMate will feel more alive as more travelers post their journey.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/journey-matches.js"></script>
+</body>
+</html>

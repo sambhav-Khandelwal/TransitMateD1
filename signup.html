@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransitMate — Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+  <main class="tm-app-shell bg-white">
+    <div class="px-6 pt-6 pb-4 border-b border-slate-200 bg-white sticky top-0 z-20">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <a href="index.html" class="tm-icon-btn text-slate-700">←</a>
+        <div class="text-right">
+          <p id="signup-mode-label" class="text-sm font-medium text-teal-600">Create your profile</p>
+          <h1 class="text-xl font-bold text-slate-900">Welcome to TransitMate</h1>
+        </div>
+      </div>
+      <div class="tm-progress"><div id="progress-bar" class="tm-progress-bar" style="width: 33%"></div></div>
+      <div class="mt-3 flex items-center justify-between text-xs font-medium text-slate-400">
+        <span>Who are you?</span>
+        <span>Your profile</span>
+        <span>Verify</span>
+      </div>
+    </div>
+
+    <div class="tm-content px-6 py-6">
+      <section data-step="1" class="signup-step space-y-5">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Who are you?</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Tell us the basics so co-travelers know who they are connecting with.</p>
+        </div>
+        <div>
+          <label class="mb-2 block text-sm font-semibold text-slate-800">Full name</label>
+          <input id="full-name" type="text" class="tm-input" placeholder="Enter your full name">
+        </div>
+        <div>
+          <label class="mb-2 block text-sm font-semibold text-slate-800">Phone number</label>
+          <input id="phone-number" type="tel" class="tm-input" placeholder="10-digit mobile number">
+        </div>
+        <div>
+          <label class="mb-3 block text-sm font-semibold text-slate-800">Gender</label>
+          <div class="grid grid-cols-3 gap-3" id="gender-options">
+            <button type="button" class="tm-option-card text-center" data-gender="male"><div class="text-2xl mb-2">🧑</div><span class="text-sm font-semibold">Male</span></button>
+            <button type="button" class="tm-option-card text-center" data-gender="female"><div class="text-2xl mb-2">👩</div><span class="text-sm font-semibold">Female</span></button>
+            <button type="button" class="tm-option-card text-center" data-gender="other"><div class="text-2xl mb-2">🧑‍🤝‍🧑</div><span class="text-sm font-semibold">Other</span></button>
+          </div>
+        </div>
+        <div>
+          <label class="mb-2 block text-sm font-semibold text-slate-800">Age</label>
+          <input id="age" type="number" min="18" max="90" class="tm-input" placeholder="Your age">
+        </div>
+        <button id="step1-continue" class="tm-primary-btn">Continue</button>
+      </section>
+
+      <section data-step="2" class="signup-step space-y-5 tm-hidden">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Your profile</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Add the details that make your travel profile feel real and trustworthy.</p>
+        </div>
+        <div class="tm-card p-4">
+          <div class="flex items-center gap-4">
+            <img id="photo-preview" class="tm-avatar tm-avatar-80" alt="Profile preview" src="https://i.pravatar.cc/150?img=13">
+            <div class="flex-1">
+              <label class="mb-2 block text-sm font-semibold text-slate-800">Profile photo</label>
+              <input id="profile-photo" type="file" accept="image/*" class="block w-full text-sm text-slate-500 file:mr-3 file:rounded-xl file:border-0 file:bg-teal-50 file:px-4 file:py-2 file:font-semibold file:text-teal-700">
+              <p class="mt-2 text-xs text-slate-400">Upload a clear photo. It will be stored locally on your device.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="mb-2 flex items-center justify-between">
+            <label class="block text-sm font-semibold text-slate-800">Bio</label>
+            <span id="bio-counter" class="text-xs text-slate-400">0 / 200</span>
+          </div>
+          <textarea id="bio" class="tm-textarea min-h-[110px]" maxlength="200" placeholder="Tell people a little about how you travel."></textarea>
+        </div>
+        <div>
+          <label class="mb-3 block text-sm font-semibold text-slate-800">Matching preference</label>
+          <div class="grid gap-3" id="preference-options">
+            <button type="button" class="tm-option-card text-left" data-preference="anyone"><div class="font-semibold text-slate-900">Anyone</div><div class="mt-1 text-sm text-slate-500">Open to all travelers on matching routes.</div></button>
+            <button type="button" class="tm-option-card text-left" data-preference="women_only"><div class="font-semibold text-slate-900">Women Only</div><div class="mt-1 text-sm text-slate-500">Only show women as travel companions.</div></button>
+            <button type="button" class="tm-option-card text-left" data-preference="men_only"><div class="font-semibold text-slate-900">Men Only</div><div class="mt-1 text-sm text-slate-500">Only show men as travel companions.</div></button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-4">
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-800">Emergency contact name</label>
+            <input id="emergency-name" type="text" class="tm-input" placeholder="Who should we alert?">
+          </div>
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-800">Emergency contact phone</label>
+            <input id="emergency-phone" type="tel" class="tm-input" placeholder="Emergency contact mobile number">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button id="step2-back" class="tm-secondary-btn">Back</button>
+          <button id="step2-continue" class="tm-primary-btn">Continue</button>
+        </div>
+      </section>
+
+      <section data-step="3" class="signup-step space-y-5 tm-hidden">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Verify your identity</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Verification helps people feel safer before they accept your request. This demo simulates Aadhaar verification.</p>
+        </div>
+        <div class="tm-card p-5">
+          <div class="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-teal-50 text-3xl mb-4">🪪</div>
+          <h3 class="text-lg font-semibold text-slate-900">Why verify?</h3>
+          <ul class="mt-3 space-y-2 text-sm leading-6 text-slate-600 list-disc pl-5">
+            <li>Build trust instantly with verified badges.</li>
+            <li>Improve match quality on safety-first journeys.</li>
+            <li>Help co-travelers feel more comfortable before boarding.</li>
+          </ul>
+        </div>
+        <div id="verification-status" class="tm-banner p-4 text-sm text-slate-700">
+          Your verification status is currently <strong>pending</strong>.
+        </div>
+        <button id="verify-btn" class="tm-primary-btn">Verify with Aadhaar</button>
+        <button id="step3-back" class="tm-secondary-btn">Back</button>
+        <button id="skip-verification" class="w-full text-center text-sm font-semibold text-slate-500">Skip for now</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>

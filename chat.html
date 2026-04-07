@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransitMate — Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+  <main class="tm-app-shell bg-slate-50 flex flex-col">
+    <header class="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 py-4">
+      <div class="flex items-center gap-3">
+        <a href="matches.html" class="tm-icon-btn text-slate-700">←</a>
+        <div id="chat-header" class="flex flex-1 items-center gap-3"></div>
+        <button id="chat-menu-toggle" class="tm-kebab-btn text-slate-700">⋮</button>
+      </div>
+      <div id="chat-menu" class="tm-card mt-3 p-3 text-sm font-medium text-slate-700 tm-hidden">
+        <button id="report-user-btn" class="w-full rounded-xl px-3 py-2 text-left hover:bg-slate-50">Report User</button>
+      </div>
+      <div id="overlap-bar" class="tm-banner mt-4 px-4 py-3 text-sm text-slate-700"></div>
+    </header>
+
+    <section id="chat-messages" class="tm-message-list flex-1 overflow-y-auto px-4 py-5"></section>
+
+    <footer class="sticky bottom-0 border-t border-slate-200 bg-white px-4 py-4">
+      <div class="flex items-center gap-3">
+        <input id="chat-input" type="text" class="tm-input flex-1" placeholder="Type a message">
+        <button id="send-message" class="h-12 w-12 rounded-2xl bg-teal-600 text-white text-xl">➤</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

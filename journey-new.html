@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransitMate — Post a Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+  <main class="tm-app-shell bg-slate-50">
+    <div class="tm-content px-5 pt-6">
+      <header class="flex items-center gap-3 mb-5">
+        <a href="dashboard.html" class="tm-icon-btn text-slate-700">←</a>
+        <div>
+          <p class="text-sm font-medium text-teal-600">Route → Date → Stations → Class</p>
+          <h1 class="text-2xl font-bold text-slate-900">Post a Journey</h1>
+        </div>
+      </header>
+
+      <section class="tm-card p-5 space-y-5">
+        <div>
+          <label class="mb-2 block text-sm font-semibold text-slate-800">Route search</label>
+          <input id="route-search" type="text" class="tm-input" placeholder="Search by train name or number">
+          <div id="route-results" class="mt-2 grid gap-2"></div>
+        </div>
+
+        <div id="selected-route-card" class="tm-banner p-4 tm-hidden"></div>
+
+        <div>
+          <label class="mb-2 block text-sm font-semibold text-slate-800">Travel date</label>
+          <input id="travel-date" type="date" class="tm-input">
+          <p id="date-helper" class="mt-2 text-xs text-slate-400">Choose your journey date.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-800">Boarding station</label>
+            <select id="boarding-station" class="tm-select">
+              <option value="">Select boarding station</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-2 block text-sm font-semibold text-slate-800">Deboarding station</label>
+            <select id="deboarding-station" class="tm-select">
+              <option value="">Select deboarding station</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-3 block text-sm font-semibold text-slate-800">Seat class</label>
+          <div id="seat-classes" class="grid grid-cols-2 gap-3">
+            <button type="button" class="tm-option-card text-left" data-class="Sleeper">Sleeper</button>
+            <button type="button" class="tm-option-card text-left" data-class="AC 3 Tier">AC 3 Tier</button>
+            <button type="button" class="tm-option-card text-left" data-class="AC 2 Tier">AC 2 Tier</button>
+            <button type="button" class="tm-option-card text-left" data-class="AC 1st Class">AC 1st Class</button>
+            <button type="button" class="tm-option-card text-left col-span-2" data-class="General">General</button>
+          </div>
+        </div>
+
+        <button id="find-companions" class="tm-primary-btn">Find Companions</button>
+      </section>
+    </div>
+    <div id="bottom-nav"></div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/journey-new.js"></script>
+</body>
+</html>

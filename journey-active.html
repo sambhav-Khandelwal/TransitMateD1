@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransitMate — Journey Mode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+  <main class="tm-app-shell bg-slate-50">
+    <div class="tm-content tm-safe-bottom px-5 pt-6">
+      <header class="flex items-center gap-3 mb-5">
+        <a href="matches.html" class="tm-icon-btn text-slate-700">←</a>
+        <div>
+          <p class="text-sm font-medium text-teal-600">Live support</p>
+          <h1 class="text-2xl font-bold text-slate-900">Journey Mode</h1>
+        </div>
+      </header>
+
+      <section class="tm-card p-5 mb-5">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <p id="journey-toggle-label" class="text-base font-semibold text-slate-900">Journey Mode Off</p>
+            <p class="mt-1 text-sm text-slate-500">Turn this on while you travel to see route updates and emergency tools.</p>
+          </div>
+          <button id="journey-toggle" class="relative h-8 w-16 rounded-full bg-slate-300 transition">
+            <span id="journey-toggle-dot" class="absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow transition"></span>
+          </button>
+        </div>
+      </section>
+
+      <section id="journey-active-panels" class="space-y-5 tm-hidden">
+        <div class="tm-card p-4">
+          <div id="live-journey-summary" class="mb-4"></div>
+          <div id="journey-map" class="tm-map"></div>
+        </div>
+
+        <div class="tm-card p-4">
+          <h2 class="tm-section-title mb-4">Journey timeline</h2>
+          <div id="timeline-strip" class="tm-timeline-track"></div>
+        </div>
+
+        <div id="relay-banner" class="tm-card p-4"></div>
+      </section>
+    </div>
+
+    <div class="fixed bottom-20 left-1/2 z-40 w-[calc(100%-2rem)] max-w-[390px] -translate-x-1/2">
+      <button id="sos-button" class="tm-danger-btn text-base">🚨 SOS — Emergency</button>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/journey-active.js"></script>
+</body>
+</html>

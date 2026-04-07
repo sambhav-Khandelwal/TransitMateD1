@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransitMate — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+  <main class="tm-app-shell bg-slate-50">
+    <div class="tm-content px-5 pt-6">
+      <header id="dashboard-header" class="rounded-[24px] bg-gradient-to-br from-teal-600 via-teal-500 to-cyan-500 px-5 py-6 text-white shadow-lg">
+      </header>
+
+      <section class="mt-5">
+        <a href="journey-new.html" class="tm-primary-btn text-base">＋ Post a Journey</a>
+      </section>
+
+      <section class="mt-6">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="tm-section-title">Your Upcoming Journeys</h2>
+          <span class="text-xs font-medium text-slate-400">Saved locally</span>
+        </div>
+        <div id="journeys-empty" class="tm-card p-5 text-center tm-hidden">
+          <div class="tm-empty-illustration"></div>
+          <h3 class="font-semibold text-slate-900">No journeys posted yet.</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-500">Post your first journey to get matched. A demo journey is shown below so the app feels populated.</p>
+        </div>
+        <div id="journeys-list" class="grid gap-4"></div>
+      </section>
+
+      <section class="mt-7 pb-4">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="tm-section-title">Your Matches</h2>
+          <a href="matches.html" class="text-sm font-semibold text-teal-700">View all</a>
+        </div>
+        <div id="dashboard-matches" class="grid gap-4"></div>
+      </section>
+    </div>
+
+    <div id="bottom-nav"></div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
